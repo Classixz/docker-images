@@ -11,7 +11,8 @@ export WINEDEBUG=fixme-all
 
 # Replace Startup Variables
 MODIFIED_STARTUP=`eval echo $(echo ${STARTUP} | sed -e 's/{{/${/g' -e 's/}}/}/g')`
-echo "Running ${MODIFIED_STARTUP}"
+# Print it without the server key and passwords, as anyone with console access can read this
+echo "Running $(echo "${MODIFIED_STARTUP}" | sed -E 's/(\+set (key|[A-Za-z_]*password)) +[^ ]+/\1 [hidden]/gI')"
 
 # Wine wraps console output at 80 columns when the terminal has no size
 stty cols 500 rows 50 2>/dev/null || true
