@@ -1,5 +1,5 @@
 # Last releases that still support Python 2.7
-PyMySQL==0.10.1
+PyMySQL==1.1.1
 python-dateutil==2.9.0.post0
 feedparser==5.2.1
 requests==2.27.1
