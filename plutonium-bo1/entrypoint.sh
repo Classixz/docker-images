@@ -1,20 +1,12 @@
 #!/bin/bash
-cd /home/container
+cd /home/container || exit 1
 
-# Use checkupdater.sh to download the latest updater and run it
+# Fetch the latest updater and update Plutonium
 /checkupdater.sh
 
 # Output Current Wine Version
 wine --version
 
-if [ ! -d /home/container/.wine ]; 
-then echo "Wineprefix not found, initialiizing wine" && /usr/sbin/winetricks
-echo "Configured Succesfully"
-fi;
-
-# Setup Virtual Screen  
-# Xvfb :0 -screen 0 1024x768x16 -nolisten unix
-# export DISPLAY=:0.0
 export WINEDEBUG=fixme-all
 
 # Replace Startup Variables

@@ -1,14 +1,15 @@
-FROM ubuntu:focal
+FROM ubuntu:noble
 
 LABEL author="Classixz" maintainer="classixz@undeaduprising.net"
 
 ENV WINEDEBUG=fixme-all
 ENV WINEARCH=win64
 ENV WINEPREFIX=/home/container/.wine
+# No desktop menu entries in a container; this silences the menubuilder errors.
+ENV WINEDLLOVERRIDES=winemenubuilder.exe=d
 
 COPY installwine.sh /installwine.sh
-RUN chmod +x /installwine.sh 
-RUN /installwine.sh && rm /installwine.sh
+RUN chmod +x /installwine.sh && /installwine.sh && rm /installwine.sh
 
 RUN adduser --disabled-password --gecos "" --home /home/container container
 ENV USER=container HOME=/home/container
