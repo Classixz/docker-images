@@ -5,8 +5,10 @@ LABEL author="Classixz" maintainer="classixz@undeaduprising.net"
 ENV WINEDEBUG=fixme-all
 ENV WINEARCH=win64
 ENV WINEPREFIX=/home/container/.wine
-# No desktop menu entries in a container; this silences the menubuilder errors.
-ENV WINEDLLOVERRIDES=winemenubuilder.exe=d
+# No desktop menu entries in a container, which also silences the menubuilder
+# errors. Without mscoree and mshtml, Wine does not stop at a dialog asking to
+# install Mono or Gecko when it creates or upgrades a prefix.
+ENV WINEDLLOVERRIDES="winemenubuilder.exe=d;mscoree,mshtml="
 
 COPY installwine.sh /installwine.sh
 RUN chmod +x /installwine.sh && /installwine.sh && rm /installwine.sh
