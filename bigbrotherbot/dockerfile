@@ -1,0 +1,25 @@
+# Big Brother Bot needs Python 2.7. PyPy still maintains a 2.7 interpreter,
+# here on a current Debian.
+FROM pypy:2.7-slim-trixie
+
+LABEL author="Classixz" maintainer="classixz@undeaduprising.net"
+
+RUN apt-get update \
+	&& apt-get upgrade -y \
+	&& apt-get install -y --no-install-recommends ca-certificates tzdata iproute2 \
+	&& rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /opt/requirements.txt
+# PyYAML 5.4.1 does not build with Cython 3, so build it without pip's isolated
+# build environment. Without Cython it installs as pure Python.
+RUN pip install --no-cache-dir --disable-pip-version-check --no-build-isolation -r /opt/requirements.txt \
+	&& python -c "import pymysql, dateutil, feedparser, requests, colorlog, yaml"
+
+RUN useradd -m -d /home/container container
+USER container
+ENV USER=container HOME=/home/container PYTHONUNBUFFERED=1
+WORKDIR /home/container
+
+COPY entrypoint.sh /entrypoint.sh
+
+CMD ["/bin/bash", "/entrypoint.sh"]
