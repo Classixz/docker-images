@@ -13,5 +13,8 @@ export WINEDEBUG=fixme-all
 MODIFIED_STARTUP=`eval echo $(echo ${STARTUP} | sed -e 's/{{/${/g' -e 's/}}/}/g')`
 echo "Running ${MODIFIED_STARTUP}"
 
+# Wine wraps console output at 80 columns when the terminal has no size
+stty cols 500 rows 50 2>/dev/null || true
+
 # Run the Server
 ( cd /home/container/Plutonium && exec xvfb-run wine ${MODIFIED_STARTUP} )
