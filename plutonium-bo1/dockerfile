@@ -1,4 +1,5 @@
-FROM ghcr.io/classixz/wine:latest
+ARG BASE=ghcr.io/classixz/wine:latest
+FROM ${BASE}
 
 LABEL author="Classixz" maintainer="classixz@undeaduprising.net"
 
