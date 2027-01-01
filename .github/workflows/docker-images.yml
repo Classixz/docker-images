@@ -60,6 +60,7 @@ jobs:
           - dotnet
           - playwright
           - bigbrotherbot
+          - bigbrotherbot-python3
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3

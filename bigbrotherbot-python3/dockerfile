@@ -1,0 +1,24 @@
+# Big Brother Bot on Python 3. The Python 2.7 image is ../bigbrotherbot.
+# Holds only Python and the modules; the bot's own files go in the server's folder.
+FROM python:3.13-slim-trixie
+
+LABEL author="Classixz" maintainer="classixz@undeaduprising.net"
+
+RUN apt-get update \
+	&& apt-get upgrade -y \
+	&& apt-get install -y --no-install-recommends ca-certificates tzdata iproute2 \
+	&& rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore \
+		--only-binary :all: --require-hashes -r /opt/requirements.txt \
+	&& python -c "import pymysql, dateutil, feedparser, requests, colorlog, maxminddb, asyncore, discord"
+
+RUN useradd -m -d /home/container container
+USER container
+ENV USER=container HOME=/home/container PYTHONUNBUFFERED=1
+WORKDIR /home/container
+
+COPY entrypoint.sh /entrypoint.sh
+
+CMD ["/bin/bash", "/entrypoint.sh"]
